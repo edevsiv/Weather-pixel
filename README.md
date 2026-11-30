@@ -28,7 +28,7 @@ As imagens foram geradas com `owl-check 10-today.owl` e dados reais. O tile apar
 
 - omalauncher com suporte a OWL 27 ou superior.
 - Android com acesso à internet para as requisições `http()` e para a fonte pixel.
-- **Nenhum pacote `pacman`**: o widget não usa `cmd()`, `run()` nem `terminal()`； portanto `requires { pacman: [] }` está correto.
+- **Nenhum pacote `pacman`**: o widget não usa `cmd()`, `run()` nem `terminal()`; portanto `requires { pacman: [] }` está correto.
 - Opcional: permitir o uso da localização quando o botão “use my location” aparecer na tela completa.
 
 ## Instalação
