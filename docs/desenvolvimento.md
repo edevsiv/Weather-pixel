@@ -19,7 +19,7 @@ Weather-pixel/
 
 ## Linguagem
 
-O arquivo usa `meta { owl: 27 }`, `fps: 10` e `requires { pacman: [] }`. As textos ficam em `strings { ... }`; valores que mudam com o usuário usam `state ... persist`; valores derivados usam `let`. Os ícones são components OWL com `Canvas` e `sprite`, sem imagens externas além da fonte.
+O arquivo usa `meta { owl: 27 }`, `fps: 10` e `requires { pacman: [] }`. Os textos ficam em `strings { ... }`; valores que mudam com o usuário usam `state ... persist`; valores derivados usam `let`. Os ícones são components OWL com `Canvas` e `sprite`, sem imagens externas além da fonte.
 
 ## Validar
 
@@ -39,6 +39,8 @@ cp ~/.config/omalauncher/widgets/.preview/10-today.owl.screen.png screenshots/sc
 
 As PNGs são geradas com dados reais no tamanho usado pelo launcher. Se você alterar o layout no `layout.toml`, rode `owl-check` de novo antes de copiar.
 
+Ocorre às vezes de o launcher gravar `.screen.png` completamente transparente — uma falha da `Presentation` usada no preview, não do widget. Nesse caso, verifique a imagem antes de copiá-la (por exemplo, com PIL: se todos os pixels forem `(0, 0, 0, 0)`, descarte-a). Repita `owl-check` ou mantenha a última captura válida; `screenshots/screen.png` deste repositório é a última boa, tirada antes do ajuste de `fontSize` no componente `Stat`.
+
 ## Convenções
 
 - Nunca colocar chaves, tokens ou senhas no `.owl`; se alguma API passar a exigir autenticação, usar `state key = null secret`.
@@ -48,7 +50,6 @@ As PNGs são geradas com dados reais no tamanho usado pelo launcher. Se você al
 
 ## Limitações conhecidas
 
-- Dois rótulos ainda não passam por `str`: “chuva” no tile e “clima do celular” na tela completa. Em outros idiomas, esses dois textos permanecem em português.
 - A fonte pixel depende de acesso à URL do Google Fonts; sem internet, o visual pode cair para a fonte padrão do launcher.
 - Sem cidade e sem localização autorizada, o Open-Meteo não pode buscar o clima; use wttr.in ou informe uma cidade.
 

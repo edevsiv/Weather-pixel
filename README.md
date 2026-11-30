@@ -8,7 +8,8 @@ Ele mostra a temperatura atual, sensação térmica, máxima e mínima, condiç�
 
 | Tile na tela inicial | Tela aberta ao tocar no tile |
 | :---: | :---: |
-| ![Tile do Weather Pixel](screenshots/widget.png) | ![Tela completa do Weather Pixel](screenshots/screen.png) |
+| ![Tile do Weather Pixel na tela inicial](screenshots/widget.png) | ![Tela completa do Weather Pixel](screenshots/screen.png) |
+| Resumo compacto no widget: temperatura, condição, mínima/máxima, sensação térmica e dados rápidos (UV, vento, umidade, pressão, visibilidade, nascer/pôr do sol, chance de chuva). | Tela completa com cidade, fonte de dados (wttr.in / Open-Meteo), ícone pixel animado, blocos de detalhes e previsão de 24 horas com gráfico de temperatura e chance de chuva. |
 
 As imagens foram geradas com `owl-check 10-today.owl` e dados reais. O tile aparece com 4x2 células neste telefone; a tela completa tem 1080x2181 px.
 

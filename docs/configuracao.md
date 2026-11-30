@@ -43,6 +43,6 @@ Uma fonte com URL `null` fica pausada e mantém a última resposta; é por isso 
 
 ## Idiomas
 
-O arquivo define suas textos em `strings { ... }` para: inglês, indonésio, espanhol, português, alemão, chinês, russo, japonês, ucraniano, francês, turco, italiano, vietnamita, árabe e persa. O widget segue o idioma do telefone quando há uma entrada correspondente.
+O arquivo define seus textos em `strings { ... }` para: inglês, indonésio, espanhol, português, alemão, chinês, russo, japonês, ucraniano, francês, turco, italiano, vietnamita, árabe e persa. O widget segue o idioma do telefone quando há uma entrada correspondente.
 
-Alguns rótulos ainda são fixos no arquivo, independentemente do idioma: “chuva” no segundo bloco do tile e “clima do celular” no botão da tela completa. Veja [desenvolvimento.md](desenvolvimento.md#limitações-conhecidas).
+Os rótulos “chuva” no tile e “clima do celular” na tela completa também são traduzidos: usam `str.rain` e `str.phoneWeather`, respectivamente.
