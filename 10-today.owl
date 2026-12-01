@@ -5,9 +5,9 @@ widget "today" {
   minSize: 2x2
   requires { pacman: [] }
   padding: 8
-  // Pixel-art weather icons animate from time; keep the frame rate low.
+  // Pixel-art weather icons animate with time; keep the frame rate low.
   fps: 10
-  meta { description: "The weather where you are: a city you type, or the phone's location once you allow it, or else by IP. A tile in the style of Google's weather card: current temperature, condition, min/max, UV, wind, humidity, pressure, visibility, sunrise and sunset, plus a 24-hour and 3-day forecast. Tap °C or °F to switch, and wttr.in or Open-Meteo to pick the source"; version: "1.12"; license: "MIT"; category: "world"; owl: 27 }
+  meta { description: "The weather where you are: a city you type, or the phone's location once you allow it, or else by IP. A tile in the style of Google's weather card: current temperature, condition, min/max, UV, wind, humidity, pressure, visibility, sunrise and sunset, plus a 24-hour and 3-day forecast. Tap °C or °F to switch, and wttr.in or Open-Meteo to pick the source"; version: "1.13"; license: "MIT"; category: "world"; owl: 27 }
 
   // What it says, in the phone's language where it has a set. wttr names the sky and the moon in English, and
   // its own Indonesian misses newer conditions, so other languages name them from wttr's codes.
@@ -775,47 +775,47 @@ widget "today" {
     background: alpha(foreground, 0.05)
     if ready {
       Row {
-        gap: 10
+        gap: 8
         align: center
         // Left column: day, temperature, condition, min/max.
         Column {
-          weight: 1.4
+          weight: 1.5
           gap: 4
           justify: center
           align: start
           Text { text: fmtTime(now, "EEE"); font: pixelFont; fontSize: 10; style: label; color: alpha(foreground, 0.75); maxLines: 1 }
           Text { text: "${tempNow}°"; font: pixelFont; fontSize: 22; style: title; color: cyan; maxLines: 1 }
-          Text { text: desc; font: pixelFont; fontSize: 10; style: small; color: foreground; maxLines: 2 }
+          Text { text: desc; font: pixelFont; fontSize: 11; letterSpacing: 0.2; style: small; color: foreground; maxLines: 3 }
           Text { text: "↑${days[0].hi}°  ↓${days[0].lo}°"; font: pixelFont; fontSize: 8; style: small; color: alpha(foreground, 0.75); maxLines: 1 }
         }
         // Center: pixel weather icon.
         Column {
-          weight: 1.3
+          weight: 1.15
           align: center
           justify: center
           PixIcon { code: code; night: night; sz: 64; tint: sky }
         }
         // Right column: details + sunrise/sunset.
         Column {
-          weight: 1.95
+          weight: 1.9
           gap: 2
           justify: center
-          Column { gap: 0; align: end; Text { text: str.uv; font: pixelFont; fontSize: 7; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: "${uv}"; font: pixelFont; fontSize: 8; style: small; maxLines: 1 } }
-          Column { gap: 0; align: end; Text { text: str.wind(windDir); font: pixelFont; fontSize: 7; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: windSpeed; font: pixelFont; fontSize: 8; style: small; maxLines: 1 } }
-          Column { gap: 0; align: end; Text { text: str.humidity; font: pixelFont; fontSize: 7; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: "${humidity}%"; font: pixelFont; fontSize: 8; style: small; maxLines: 1 } }
-          Column { gap: 0; align: end; Text { text: str.pressure; font: pixelFont; fontSize: 7; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: pressure; font: pixelFont; fontSize: 8; style: small; maxLines: 1 } }
-          Column { gap: 0; align: end; Text { text: str.visibility; font: pixelFont; fontSize: 7; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: visibility; font: pixelFont; fontSize: 8; style: small; maxLines: 1 } }
-          Row { gap: 4; justify: end; Text { text: "↑ ${sun[0]}"; font: pixelFont; fontSize: 8; style: small; color: yellow; maxLines: 1 } Text { text: "↓ ${sun[1]}"; font: pixelFont; fontSize: 8; style: small; color: orange; maxLines: 1 } }
+          Column { gap: 0; align: end; Text { text: str.uv; font: pixelFont; fontSize: 7; letterSpacing: 0.4; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: "${uv}"; font: pixelFont; fontSize: 8; letterSpacing: 0.4; style: small; maxLines: 1 } }
+          Column { gap: 0; align: end; Text { text: str.wind(windDir); font: pixelFont; fontSize: 7; letterSpacing: 0.4; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: windSpeed; font: pixelFont; fontSize: 8; letterSpacing: 0.4; style: small; maxLines: 1 } }
+          Column { gap: 0; align: end; Text { text: str.humidity; font: pixelFont; fontSize: 7; letterSpacing: 0.4; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: "${humidity}%"; font: pixelFont; fontSize: 8; letterSpacing: 0.4; style: small; maxLines: 1 } }
+          Column { gap: 0; align: end; Text { text: str.pressure; font: pixelFont; fontSize: 7; letterSpacing: 0.4; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: pressure; font: pixelFont; fontSize: 8; letterSpacing: 0.4; style: small; maxLines: 1 } }
+          Column { gap: 0; align: end; Text { text: str.visibility; font: pixelFont; fontSize: 7; letterSpacing: 0.4; style: label; color: alpha(foreground, 0.75); maxLines: 1 } Text { text: visibility; font: pixelFont; fontSize: 8; letterSpacing: 0.4; style: small; maxLines: 1 } }
+          Row { gap: 4; justify: end; Text { text: "↑ ${sun[0]}"; font: pixelFont; fontSize: 8; letterSpacing: 0.3; style: small; color: yellow; maxLines: 1 } Text { text: "↓ ${sun[1]}"; font: pixelFont; fontSize: 8; letterSpacing: 0.3; style: small; color: orange; maxLines: 1 } }
         }
       }
       // Second row: feels-like and rain chance, to use the lower band.
       Row {
-        gap: 16
+        gap: 12
         justify: center
         fill: width
-        Text { text: "${str.feels} ${feels}°"; font: pixelFont; fontSize: 11; style: small; color: alpha(foreground, 0.75); maxLines: 1 }
-        Text { text: "·"; font: pixelFont; fontSize: 11; style: small; color: alpha(foreground, 0.75); maxLines: 1 }
-        Text { text: "${str.rain} ${days[0].rain}%"; font: pixelFont; fontSize: 11; style: small; color: blue; maxLines: 1 }
+        Text { text: "${str.feels} ${feels}°"; font: pixelFont; fontSize: 11; letterSpacing: 0.3; style: small; color: alpha(foreground, 0.75); maxLines: 1 }
+        Text { text: "·"; font: pixelFont; fontSize: 11; letterSpacing: 0.3; style: small; color: alpha(foreground, 0.75); maxLines: 1 }
+        Text { text: "${str.rain} ${days[0].rain}%"; font: pixelFont; fontSize: 11; letterSpacing: 0.3; style: small; color: blue; maxLines: 1 }
       }
     } else {
       Spacer { weight: 1 }
@@ -877,7 +877,7 @@ widget "today" {
               maxLines: 1
               onTap: unitChoice = unit == "C" ? "F" : "C"
             }
-            Text { text: desc; font: pixelFont; fontSize: 16; style: body; maxLines: 2 }
+            Text { text: desc; font: pixelFont; fontSize: 17; letterSpacing: 0.2; style: body; maxLines: 2 }
           }
         }
         Text {
